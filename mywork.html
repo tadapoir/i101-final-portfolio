@@ -47,7 +47,7 @@
 
     <p>
       <a href="https://editor.p5js.org/tatumpoirrier/full/2PJfU7GVh"
-         target="_blank">
+         target="_blank" rel="noopener">
         Open My Generative Art
       </a>
     </p>
@@ -103,7 +103,7 @@ stack(
 
     <p>
       <a id="song-link" href="https://strudel.cc/"
-         target="_blank">
+         target="_blank" rel="noopener">
         Open My Song in Strudel
       </a>
     </p>
@@ -114,8 +114,9 @@ stack(
 
     <h3>TV Show Episode Ratings</h3>
 
-    <img src="graph1.png"
-         alt="Pink histogram showing that most TV episode ratings fall between 7 and 9.">
+    <img
+      src="01_episode_ratings.png"
+      alt="Pink histogram showing that most TV episode ratings fall between 7 and 9.">
 
     <p>
       This histogram shows the distribution of TV show
@@ -127,8 +128,9 @@ stack(
 
     <h3>Episode Ratings Across the Series</h3>
 
-    <img src="graph2.png"
-         alt="Pink line graph showing changes in episode ratings throughout the series, with noticeable drops around episodes 360 to 380.">
+    <img
+      src="02_ratings_over_time.png"
+      alt="Pink line graph showing changes in episode ratings throughout the series, with noticeable drops around episodes 360 to 380.">
 
     <p>
       This line graph shows how episode ratings changed
@@ -139,8 +141,9 @@ stack(
 
     <h3>Common Words in Episode Summaries</h3>
 
-    <img src="graph3.png"
-         alt="Pink bar graph showing family in 23 episode summaries, love in 16, friend in 35, and secret in 24.">
+    <img
+      src="03_summary_words.png"
+      alt="Pink bar graph showing family in 23 episode summaries, love in 16, friend in 35, and secret in 24.">
 
     <p>
       This bar graph compares how many episode summaries
@@ -178,17 +181,19 @@ stack(
   </footer>
 
   <script>
-    const songCode = document
-      .getElementById("my-song")
-      .innerHTML
-      .split("<!--")[1]
-      .split("-->")[0]
-      .trim();
+    const songEditor = document.getElementById("my-song");
 
-    const songHash = btoa(songCode);
+    const songComment = Array.from(songEditor.childNodes)
+      .find(node => node.nodeType === 8);
 
-    document.getElementById("song-link").href =
-      "https://strudel.cc/#" + songHash;
+    if (songComment) {
+      const songCode = songComment.textContent.trim();
+
+      const songHash = btoa(songCode);
+
+      document.getElementById("song-link").href =
+        "https://strudel.cc/#" + songHash;
+    }
   </script>
 
 </body>
