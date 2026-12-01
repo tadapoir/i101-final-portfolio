@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tatum's Portfolio | About Me</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+</head>
+
+<body>
+
+  <h1>Tatum's Portfolio 💕</h1>
+
+  <nav>
+    <a href="index.html">About Me</a>
+    <a href="mywork.html">My Work</a>
+  </nav>
+
+  <div class="box col1">
+    <h2>About Me</h2>
+    <p>
+      Hi! My name is Tatum. I am a Law and Public Policy major,
+      and I am interested in learning more about how laws and
+      government affect people and society. Throughout this
+      semester in I101, I have learned new skills involving
+      coding, web development, music, and data visualization.
+    </p>
+    <p>
+      <a href="mywork.html">Click here to explore my work!</a>
+    </p>
+  </div>
+
+  <div class="box col2">
+    <h2>My Hobbies</h2>
+    <ul>
+      <li>Listening to music 🎵</li>
+      <li>Singing 🎤</li>
+      <li>Spending time with friends and family 💗</li>
+    </ul>
+
+    <p>
+      Music is one of my favorite hobbies, especially singing.
+      <a href="https://www.youtube.com/" target="_blank">
+        YouTube
+      </a>
+      is one of the websites I use to listen to music and find songs.
+    </p>
+  </div>
+
+  <div class="box col3">
+    <h2>Music I Enjoy 🎶</h2>
+    <img
+      src="https://images.unsplash.com/photo-1511379938547-c1f69419868d"
+      alt="Music recording equipment representing my interest in singing"
+      width="400">
+  </div>
+
+  <div class="box col4">
+    <h2>My Music 💕</h2>
+    <p>
+      I love discovering new music on
+      <a href="https://music.apple.com/us/new" target="_blank">
+        Apple Music
+      </a>.
+    </p>
+  </div>
+
+  <div class="box col3">
+    <h2>My Moving Artwork 🎨</h2>
+    <div id="artwork"></div>
+  </div>
+
+  <div class="box col5">
+    <h2>Pink Hearts 💗</h2>
+    <div id="hearts-artwork"></div>
+  </div>
+
+  <div class="box col5">
+    <p class="alert-box">
+      I am interested in learning more about law and public
+      policy because I want to understand how laws can affect
+      people and society.
+    </p>
+
+    <p class="chill">
+      I also enjoy music and singing in my free time. 💕
+    </p>
+
+    <details>
+      <summary>A Fun Fact About Me ✨</summary>
+      <p>
+        I enjoy singing and learning about law and public policy.
+      </p>
+    </details>
+  </div>
+
+  <footer>
+    <p>I101 Final Portfolio | Tatum</p>
+  </footer>
+
+  <script>
+    const palette = [
+      "#f4efe6",
+      "#e5ded0",
+      "#d95d39",
+      "#2a4747",
+      "#e2a03f",
+      "#4a525d",
+      "#1b1c1e"
+    ];
+
+    const COLS = 50;
+    const ROWS = 50;
+    let time = 0;
+
+    function setup() {
+      let artWidth = min(500, windowWidth * 0.85);
+      let artCanvas = createCanvas(artWidth, artWidth);
+      artCanvas.parent("artwork");
+
+      rectMode(CENTER);
+      ellipseMode(CENTER);
+      angleMode(DEGREES);
+      noStroke();
+
+      createHeartsSketch();
+    }
+
+    function draw() {
+      background(palette[0]);
+
+      let tileSize = width / COLS;
+      time += 0.006;
+
+      stroke(palette[1]);
+      strokeWeight(0.5);
+
+      for (let i = 0; i <= COLS; i += 2) {
+        line(i * tileSize, 0, i * tileSize, height);
+        line(0, i * tileSize, width, i * tileSize);
+      }
+
+      for (let x = 0; x < COLS; x++) {
+        for (let y = 0; y < ROWS; y++) {
+          let posX = x * tileSize + tileSize / 2;
+          let posY = y * tileSize + tileSize / 2;
+
+          let nScale = noise(x * 0.06, y * 0.06, time);
+          let nRot = noise(
+            x * 0.04 + 150,
+            y * 0.04 + 150,
+            time * 0.8
+          );
+          let nColor = noise(
+            x * 0.03 + 300,
+            y * 0.03 + 300,
+            time * 0.4
+          );
+
+          push();
+          translate(posX, posY);
+          rotate(floor(nRot * 8) * 45);
+
+          let primarySize = tileSize *
+            map(nScale, 0, 1, 0.1, 1.3);
+
+          let primaryColor = lerpColor(
+            color(palette[2]),
+            color(palette[3]),
+            nColor
+          );
+
+          noStroke();
+          fill(primaryColor);
+
+          let rTopLeft = map(
+            nRot, 0, 1, 0, primarySize / 2
+          );
+
+          let rBottomRight = map(
+            nScale, 0, 1, 0, primarySize / 2
+          );
+
+          rect(
+            0, 0,
+            primarySize, primarySize,
+            rTopLeft, 0, rBottomRight, 0
+          );
+
+          let innerNoise = noise(
+            x * 0.08, y * 0.08, time * 1.5
+          );
+
+          let innerDim = primarySize *
+            map(innerNoise, 0, 1, 0.2, 0.85);
+
+          let innerColor = lerpColor(
+            color(palette[4]),
+            color(palette[5]),
+            nScale
+          );
+
+          stroke(palette[6]);
+          strokeWeight(0.7);
+          fill(innerColor);
+
+          push();
+          rotate(45);
+          rect(0, 0, innerDim * 0.3, innerDim);
+
+          noStroke();
+          fill(palette[0]);
+          ellipse(0, 0, innerDim * 0.3);
+
+          pop();
+          pop();
+        }
+      }
+    }
+
+    function createHeartsSketch() {
+      new p5(function(hearts) {
+        let heartX = [50, 120, 200, 300, 400];
+        let heartY = [280, 200, 120, 250, 160];
+
+        hearts.setup = function() {
+          let canvas = hearts.createCanvas(450, 300);
+          canvas.parent("hearts-artwork");
+          hearts.textAlign(hearts.CENTER);
+          hearts.textSize(30);
+        };
+
+        hearts.draw = function() {
+          hearts.background("#fff0f6");
+
+          for (let i = 0; i < heartX.length; i++) {
+            hearts.fill("#ff69a6");
+            hearts.noStroke();
+            hearts.text("♥", heartX[i], heartY[i]);
+
+            heartY[i] = heartY[i] - 1;
+
+            if (heartY[i] < 0) {
+              heartY[i] = 300;
+            }
+          }
+        };
+      });
+    }
+
+    function windowResized() {
+      let newSize = min(500, windowWidth * 0.85);
+      resizeCanvas(newSize, newSize);
+    }
+  </script>
+
+</body>
+</html>
