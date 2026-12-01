@@ -6,7 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tatum's Portfolio | My Work</title>
   <link rel="stylesheet" href="style.css">
-  <script src="https://unpkg.com/@strudel/repl@latest"></script>
 </head>
 
 <body>
@@ -56,10 +55,33 @@
   <div class="box col3">
     <h2>My Strudel Song 🎵</h2>
 
-    <p>Press play to listen to my song!</p>
+    <p>Click play inside the Strudel player to hear my song!</p>
 
-    <strudel-editor id="my-song">
-      <!--
+    <iframe
+      id="strudel-player"
+      width="100%"
+      height="550"
+      allow="autoplay"
+      title="My Strudel Song">
+    </iframe>
+
+    <p>
+      For this project, I used Strudel to create a song
+      by layering piano chords, a melody, bass, drums,
+      and hi-hats. Since I already enjoy music, I found
+      it interesting how coding could be used to create
+      rhythms and combine different sounds into one song.
+    </p>
+
+    <p>
+      <a id="song-link" href="https://strudel.cc/"
+         target="_blank" rel="noopener">
+        Open My Song in Strudel
+      </a>
+    </p>
+
+    <script>
+      const song = `
 stack(
   // CHORDS
   note("<[c3,e3,g3] [a2,c3,e3] [f2,a2,c3] [g2,b2,d3]>")
@@ -90,23 +112,17 @@ stack(
     .gain(0.4)
     .every(4, x => x.fast(2))
 )
-      -->
-    </strudel-editor>
+      `;
 
-    <p>
-      For this project, I used Strudel to create a song
-      by layering piano chords, a melody, bass, drums,
-      and hi-hats. Since I already enjoy music, I found
-      it interesting how coding could be used to create
-      rhythms and combine different sounds into one song.
-    </p>
+      const songURL =
+        "https://strudel.cc/#" +
+        encodeURIComponent(btoa(song.trim()));
 
-    <p>
-      <a id="song-link" href="https://strudel.cc/"
-         target="_blank" rel="noopener">
-        Open My Song in Strudel
-      </a>
-    </p>
+      document.getElementById("strudel-player").src = songURL;
+
+      document.getElementById("song-link").href = songURL;
+    </script>
+
   </div>
 
   <div class="box col4">
@@ -179,22 +195,6 @@ stack(
   <footer>
     <p>I101 Final Portfolio | Tatum</p>
   </footer>
-
-  <script>
-    const songEditor = document.getElementById("my-song");
-
-    const songComment = Array.from(songEditor.childNodes)
-      .find(node => node.nodeType === 8);
-
-    if (songComment) {
-      const songCode = songComment.textContent.trim();
-
-      const songHash = btoa(songCode);
-
-      document.getElementById("song-link").href =
-        "https://strudel.cc/#" + songHash;
-    }
-  </script>
 
 </body>
 </html>
