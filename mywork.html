@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tatum's Portfolio | My Work</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/@strudel/repl@latest"></script>
+</head>
+
+<body>
+
+  <h1>Tatum's Portfolio 💕</h1>
+
+  <nav>
+    <a href="index.html">About Me</a>
+    <a href="mywork.html">My Work</a>
+  </nav>
+
+  <div class="box col1">
+    <h2>My Work ✨</h2>
+    <p>
+      Welcome to my I101 portfolio! This page includes
+      some of the projects I completed throughout the
+      semester. These projects show the different ways
+      I learned to use coding, technology, and creativity.
+    </p>
+  </div>
+
+  <div class="box col2">
+    <h2>Generative Art 🎨</h2>
+
+    <iframe
+      src="https://editor.p5js.org/tatumpoirrier/full/2PJfU7GVh"
+      width="100%"
+      height="550"
+      title="My Generative Art Project">
+    </iframe>
+
+    <p>
+      For this project, I used p5.js to create generative
+      artwork through coding. I learned how repeating
+      patterns and changing small parts of my code could
+      create different visual designs.
+    </p>
+
+    <p>
+      <a href="https://editor.p5js.org/tatumpoirrier/full/2PJfU7GVh"
+         target="_blank">
+        Open My Generative Art
+      </a>
+    </p>
+  </div>
+
+  <div class="box col3">
+    <h2>My Strudel Song 🎵</h2>
+
+    <p>Press play to listen to my song!</p>
+
+    <strudel-editor id="my-song">
+      <!--
+stack(
+  // CHORDS
+  note("<[c3,e3,g3] [a2,c3,e3] [f2,a2,c3] [g2,b2,d3]>")
+    .s("piano")
+    .slow(2)
+    .gain(0.4),
+
+  // MELODY
+  note("e4 g4 a4 g4 e4 d4 e4 ~")
+    .s("triangle")
+    .slow(2)
+    .gain(0.6)
+    .sometimes(x => x.rev()),
+
+  // BASS
+  note("<c2 a1 f1 g1>")
+    .s("sawtooth")
+    .slow(2)
+    .gain(0.5)
+    .every(4, x => x.fast(2)),
+
+  // DRUMS
+  s("bd ~ sd ~ bd bd sd ~")
+    .gain(0.8),
+
+  // HI-HAT
+  s("hh*8")
+    .gain(0.4)
+    .every(4, x => x.fast(2))
+)
+      -->
+    </strudel-editor>
+
+    <p>
+      For this project, I used Strudel to create a song
+      by layering piano chords, a melody, bass, drums,
+      and hi-hats. Since I already enjoy music, I found
+      it interesting how coding could be used to create
+      rhythms and combine different sounds into one song.
+    </p>
+
+    <p>
+      <a id="song-link" href="https://strudel.cc/"
+         target="_blank">
+        Open My Song in Strudel
+      </a>
+    </p>
+  </div>
+
+  <div class="box col4">
+    <h2>R Data Visualizations 📊</h2>
+
+    <h3>TV Show Episode Ratings</h3>
+
+    <img src="graph1.png"
+         alt="Pink histogram showing that most TV episode ratings fall between 7 and 9.">
+
+    <p>
+      This histogram shows the distribution of TV show
+      episode ratings using data from TVmaze. I found
+      it interesting that most episodes received ratings
+      between 7 and 9, while very few received ratings
+      below 6.
+    </p>
+
+    <h3>Episode Ratings Across the Series</h3>
+
+    <img src="graph2.png"
+         alt="Pink line graph showing changes in episode ratings throughout the series, with noticeable drops around episodes 360 to 380.">
+
+    <p>
+      This line graph shows how episode ratings changed
+      throughout the series. I learned how line graphs
+      can help identify patterns over time, including
+      noticeable increases and decreases in ratings.
+    </p>
+
+    <h3>Common Words in Episode Summaries</h3>
+
+    <img src="graph3.png"
+         alt="Pink bar graph showing family in 23 episode summaries, love in 16, friend in 35, and secret in 24.">
+
+    <p>
+      This bar graph compares how many episode summaries
+      mention the words family, love, friend, and secret.
+      I found it interesting that friend appeared in the
+      most episode summaries out of the four words I
+      selected. This project taught me how R can be used
+      to find patterns in written information.
+    </p>
+
+  </div>
+
+  <div class="box col5">
+    <h2>My Semester Reflection 💗</h2>
+
+    <p>
+      Throughout this semester, I learned that coding
+      can be used for many different things, including
+      art, music, and analyzing data. One connection
+      I noticed between my projects was how patterns
+      played an important role in all three assignments.
+      I used patterns to create artwork, rhythms to
+      create music, and graphs to find patterns in data.
+      Although coding was challenging for me at times,
+      I became more comfortable experimenting and
+      figuring out what worked. As a Law and Public
+      Policy major, I think learning how to analyze
+      and present data could also be useful in my
+      future classes and career.
+    </p>
+  </div>
+
+  <footer>
+    <p>I101 Final Portfolio | Tatum</p>
+  </footer>
+
+  <script>
+    const songCode = document
+      .getElementById("my-song")
+      .innerHTML
+      .split("<!--")[1]
+      .split("-->")[0]
+      .trim();
+
+    const songHash = btoa(songCode);
+
+    document.getElementById("song-link").href =
+      "https://strudel.cc/#" + songHash;
+  </script>
+
+</body>
+</html>
